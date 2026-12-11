@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +28,7 @@
         [class$="__container"] {
             margin-inline: auto;
             max-width: 1069px;
+            width: calc(100% - 40px);
         }
 
         .header__nav {
@@ -64,6 +66,7 @@
             font-size: 30px;
             font-weight: 700;
             transition: color 0.2s;
+            color: #19191b;
         }
 
         .header__title:hover {
@@ -72,7 +75,7 @@
 
         .header__button {
             background: red;
-            padding: 67px 30px;
+            padding: 15px 30px;
             border-radius: 30px;
             border: 3px solid black;
             cursor: pointer;
@@ -91,26 +94,75 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding-top: 100px;
+            padding: 100px 20px 20px;
         }
 
-        img {
+        .hero img {
             width: 500px;
             height: 500px;
+            max-width: 100%;
+            object-fit: cover;
             border-radius: 100px;
             border: 5px solid #19191b;
             cursor: pointer;
             transition: transform 0.2s;
         }
 
-        img:hover {
-            transform : scale(1.03);
+        .hero img:hover {
+            transform: scale(1.03);
         }
 
-        img:active {
+        .hero img:active {
             transform: scale(1);
         }
+
+        @media (max-width: 480px) {
+            .header {
+                padding-block: 12px;
+            }
+
+            [class$="__container"] {
+                width: calc(100% - 24px);
+            }
+
+            .header__nav {
+                gap: 10px;
+            }
+
+            .header__title {
+                font-size: 23px;
+            }
+
+            .header__list {
+                gap: 12px;
+            }
+
+            .header__list-link {
+                font-size: 13px;
+                letter-spacing: 0;
+            }
+
+            .header__button {
+                padding: 10px 13px;
+                font-size: 13px;
+                border-width: 2px;
+                border-radius: 20px;
+            }
+
+            .hero {
+                padding: 90px 15px 20px;
+            }
+
+            .hero img {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1 / 1;
+                border-radius: 35px;
+                border-width: 3px;
+            }
+        }
     </style>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
@@ -120,6 +172,7 @@
         <div class="header__container">
             <nav class="header__nav">
                 <a href="#" class="header__title">Davlat</a>
+
                 <ul class="header__list">
                     <li>
                         <a href="#" class="header__list-link">k fozilbeku</a>
@@ -131,16 +184,18 @@
                         <a href="#" class="header__list-link">Features</a>
                     </li>
                 </ul>
+
                 <button id="button" type="button" class="header__button">
                     fozil 67
                 </button>
             </nav>
         </div>
     </header>
+
     <main>
-        <section class="hero" id="hero">
-        </section>
+        <section class="hero" id="hero"></section>
     </main>
+
     <script>
         const button = document.getElementById("button");
         const hero = document.getElementById("hero");
@@ -150,14 +205,14 @@
         }
 
         function showImage() {
-            hero.innerHTML = '<img src="./assets/gta.jpg">'
+            hero.innerHTML = '<img src="./assets/gta.jpg" alt="GTA">';
         }
 
-        button.addEventListener("click", function () {
+        button.addEventListener("click", function() {
             if (hero.children.length === 0) {
-                showImage()
+                showImage();
             } else {
-                hideImage()
+                hideImage();
             }
         });
     </script>
