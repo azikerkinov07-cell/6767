@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", Arial, sans-serif;
+        }
+
+        .header {
+            padding-block: 15px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            z-index: 999;
+        }
+
+        [class$="__container"] {
+            margin-inline: auto;
+            max-width: 1069px;
+        }
+
+        .header__nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header__list {
+            display: flex;
+            gap: 30px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header__list-link {
+            transition: opacity 0.2s, color 0.2s;
+            letter-spacing: -0.53px;
+            color: #19191b;
+            font-size: 18px;
+        }
+
+        .header__list-link:hover {
+            opacity: 0.8;
+            color: green;
+        }
+
+        .header__title {
+            font-size: 30px;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .header__title:hover {
+            color: blue;
+        }
+
+        .header__button {
+            background: red;
+            padding: 67px 30px;
+            border-radius: 30px;
+            border: 3px solid black;
+            cursor: pointer;
+            font-size: 20px;
+            color: black;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .header__button:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        img {
+            width: 500px;
+            height: 500px;
+            border-radius: 100px;
+            border: 5px solid #19191b;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        img:hover {
+            transform : scale(1.03);
+        }
+
+        img:active {
+            transform: scale(1);
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <nav class="header__nav">
+                <a href="#" class="header__title">Davlat</a>
+                <ul class="header__list">
+                    <li>
+                        <a href="#" class="header__list-link">k fozilbeku</a>
+                    </li>
+                    <li>
+                        <a href="#" class="header__list-link">About</a>
+                    </li>
+                    <li>
+                        <a href="#" class="header__list-link">Features</a>
+                    </li>
+                </ul>
+                <button id="button" type="button" class="header__button">
+                    fozil 67
+                </button>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="hero">
+        </section>
+    </main>
+    <script>
+        const button = document.getElementById("button");
+        const hero = document.getElementById("hero");
+
+        function hideImage() {
+            hero.innerHTML = "";
+        }
+
+        function showImage() {
+            hero.innerHTML = '<img src="./assets/gta.jpg">'
+        }
+
+        button.addEventListener("click", function () {
+            if (hero.children.length === 0) {
+                showImage()
+            } else {
+                hideImage()
+            }
+        });
+    </script>
+</body>
+</html>
